@@ -1,5 +1,19 @@
 [
   {
+    "slug": "c-dric-villani",
+    "icon": "🧠",
+    "date": "Dec 05, 2026",
+    "tagInline": "AI · Hourly Brief",
+    "title": "Cédric Villani",
+    "teaser": "See all of Cédric Villani’s articles in Le Monde, Number 1 website for news. Newspaper articles and all the news, all the time: International, France, Society, Economy, Culture, Environment, etc.",
+    "tags": [
+      "AI",
+      "News"
+    ],
+    "sourceUrl": "https://www.lemonde.fr/en/signataires/cedric-villani/",
+    "sourceName": "lemonde.fr"
+  },
+  {
     "slug": "ai-to-super-intelligence-rebrand-creates-headache-in-slovenia",
     "icon": "🧠",
     "date": "Dec 04, 2026",
