@@ -1,5 +1,20 @@
 [
   {
+    "slug": "openai-anthropic-models-find-weaknesses-in-online-data-security",
+    "icon": "⚠️",
+    "date": "Dec 06, 2026",
+    "tagInline": "AI · Hourly Brief",
+    "title": "OpenAI, Anthropic models find weaknesses in online data security",
+    "teaser": "Unreleased artificial intelligence models from Anthropic and OpenAI have separately found weaknesses in some of the complex math problems used to encrypt information online. The companies discovered ...",
+    "tags": [
+      "AI",
+      "Open Source",
+      "AI Safety"
+    ],
+    "sourceUrl": "https://www.msn.com/en-ph/technology/artificial-intelligence/openai-anthropic-models-find-weaknesses-in-online-data-security/ar-AA2iWzZh",
+    "sourceName": "msn.com"
+  },
+  {
     "slug": "how-did-ai-get-this-name-find-out-why-there-are-now-calls-to-refer-to-it-as-supe",
     "icon": "🧠",
     "date": "Dec 05, 2026",
