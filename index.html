@@ -1262,9 +1262,93 @@
         transition: none !important;
       }
     }
+  
+    /* === TRUE iOS CLEAR LIQUID GLASS (Ported from Liquid Glass Profile) === */
+    .portrait-glass-squircle-shell,
+    [data-theme="xlitesout"] .portrait-glass-squircle-shell,
+    [data-theme="dark"] .portrait-glass-squircle-shell,
+    [data-theme="arctic"] .portrait-glass-squircle-shell,
+    [data-theme="light"] .portrait-glass-squircle-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      border-radius: 30px !important;
+      border: 0 !important;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.26),
+        rgba(255, 255, 255, 0.05) 48%,
+        rgba(255, 255, 255, 0.16)
+      ) !important;
+      backdrop-filter: blur(1px) saturate(1.5) !important;
+      -webkit-backdrop-filter: blur(1px) saturate(1.5) !important;
+      box-shadow:
+        inset 7px 9px 14px -7px rgba(255, 255, 255, 0.95),
+        inset -7px -9px 14px -7px rgba(255, 255, 255, 0.72),
+        inset 0 0 26px rgba(176, 190, 250, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+        0 22px 38px -12px rgba(2, 6, 23, 0.52),
+        0 3px 8px rgba(2, 6, 23, 0.18) !important;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.35), box-shadow 0.35s ease;
+    }
+
+    /* Thick Refractive Rim Ring (iOS Clear Edge) */
+    .portrait-glass-squircle-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 5px;
+      pointer-events: none;
+      z-index: 6;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.98),
+        rgba(255, 255, 255, 0.42) 28%,
+        rgba(255, 255, 255, 0.22) 62%,
+        rgba(255, 255, 255, 0.92)
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+
+    /* Interactive Liquid Ripple inside Clear Glass */
+    .portrait-glass-squircle-shell > .rip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .portrait-glass-squircle-shell > .rip i {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      margin: -9px 0 0 -9px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.55);
+      animation: pbGlassRp 1.25s cubic-bezier(0.15, 0.7, 0.2, 1) forwards;
+    }
+    .portrait-glass-squircle-shell > .rip i.s {
+      animation-delay: 0.16s;
+      border-width: 1px;
+      opacity: 0.8;
+    }
+    @keyframes pbGlassRp {
+      from { transform: scale(0.2); opacity: 1; }
+      to { transform: scale(16); opacity: 0; }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
+<svg width=\"0\" height=\"0\" style=\"position:absolute;pointer-events:none\" aria-hidden=\"true\"><defs id=\"defs\"></defs></svg>
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
       <filter id="pbClearGlassRefract" x="-10%" y="-10%" width="120%" height="120%">
@@ -3573,5 +3657,115 @@
       loadTrack(0, false);
     })();
   </script>
+
+<script id="pb-ios-clear-lens">
+(function(){
+  var targets = Array.prototype.slice.call(document.querySelectorAll(".portrait-glass-squircle-shell"));
+  if (!targets.length) return;
+
+  function ripple(el, x, y) {
+    var r = el.querySelector(":scope > .rip");
+    if (!r) { r = document.createElement("span"); r.className = "rip"; el.appendChild(r); }
+    var bb = el.getBoundingClientRect();
+    ["", "s"].forEach(function(c) {
+      var i = document.createElement("i");
+      if (c) i.className = c;
+      i.style.left = (x - bb.left) + "px";
+      i.style.top = (y - bb.top) + "px";
+      r.appendChild(i);
+      setTimeout(function() { i.remove(); }, 1500);
+    });
+  }
+
+  var ok = /Chrome\//.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|iPhone|iPad/.test(navigator.userAgent);
+  var defs = document.getElementById("defs"), n = 0;
+
+  function map(w, h, r, bz) {
+    var sc = 0.5, cw = Math.max(2, Math.round(w * sc)), ch = Math.max(2, Math.round(h * sc));
+    var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+    var x = c.getContext("2d"), im = x.createImageData(cw, ch), d = im.data;
+    var R = r * sc, B = bz * sc, hw = cw / 2, hh = ch / 2, ix = hw - R, iy = hh - R;
+    for (var j = 0; j < ch; j++) for (var i = 0; i < cw; i++) {
+      var px = i + 0.5 - hw, py = j + 0.5 - hh, qx = Math.abs(px) - ix, qy = Math.abs(py) - iy;
+      var ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.sqrt(ox * ox + oy * oy);
+      var dist = -(len + Math.min(Math.max(qx, qy), 0) - R), vx = 0, vy = 0;
+      if (dist >= 0 && dist < B) {
+        var m = Math.pow(1 - dist / B, 2.2), nx, ny;
+        if (qx > 0 && qy > 0) { nx = ox / len; ny = oy / len; }
+        else if (qx > qy) { nx = 1; ny = 0; }
+        else { nx = 0; ny = 1; }
+        vx = -nx * (px < 0 ? -1 : 1) * m;
+        vy = -ny * (py < 0 ? -1 : 1) * m;
+      }
+      var k = (j * cw + i) * 4;
+      d[k] = 128 + vx * 127; d[k + 1] = 128 + vy * 127; d[k + 2] = 128; d[k + 3] = 255;
+    }
+    x.putImageData(im, 0, 0);
+    return c.toDataURL();
+  }
+
+  function apply(el) {
+    if (!ok || !defs) return;
+    var w = el.offsetWidth, h = el.offsetHeight;
+    if (!w || !h) return;
+    var rs = getComputedStyle(el).borderTopLeftRadius;
+    var r = Math.min(rs.indexOf("%") > -1 ? 1e4 : (parseFloat(rs) || 0), w / 2, h / 2);
+    var key = w + "x" + h + "x" + r;
+    if (el._k === key) return;
+    el._k = key;
+    var id = el._id || (el._id = "pblg" + (++n));
+    var old = document.getElementById(id); if (old) old.remove();
+    var ow = document.getElementById(id + "w"); if (ow) ow.remove();
+    var bz = Math.min(Math.max(16, Math.min(w, h) * 0.26), 44), S = bz * 1.4;
+    var mp = map(w, h, r, bz);
+    var fx = function(i) {
+      return "<filter id=\"" + i + "\" x=\"0\" y=\"0\" width=\"" + w + "\" height=\"" + h + "\" filterUnits=\"userSpaceOnUse\" color-interpolation-filters=\"sRGB\"><feImage href=\"" + mp + "\" x=\"0\" y=\"0\" width=\"" + w + "\" height=\"" + h + "\" preserveAspectRatio=\"none\" result=\"m\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"m\" scale=\"" + S + "\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"lens\"/>";
+    };
+    defs.insertAdjacentHTML("beforeend", fx(id) + "</filter>");
+    defs.insertAdjacentHTML("beforeend", fx(id + "w") + "<feTurbulence type=\"fractalNoise\" baseFrequency=\"0.011 0.015\" numOctaves=\"1\" seed=\"5\" result=\"nz\"/><feDisplacementMap in=\"lens\" in2=\"nz\" scale=\"0\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter>");
+    el._u = function(i) { return "url(#" + i + ") blur(0.5px) saturate(1.5)"; };
+    el.style.setProperty("backdrop-filter", el._u(el._wv ? id + "w" : id), "important");
+    el.style.setProperty("-webkit-backdrop-filter", el._u(el._wv ? id + "w" : id), "important");
+  }
+
+  function wave(el, on) {
+    if (!ok || !el._id) return;
+    el._tg = on ? 1 : 0;
+    if (el._raf) return;
+    el._wv = 1;
+    var f = document.getElementById(el._id + "w");
+    if (!f) return;
+    var tb = f.querySelector("feTurbulence"), dm = f.querySelectorAll("feDisplacementMap")[1];
+    el.style.setProperty("backdrop-filter", el._u(el._id + "w"), "important");
+    el.style.setProperty("-webkit-backdrop-filter", el._u(el._id + "w"), "important");
+    var amp = el._amp || 0, t = el._t || 0;
+    (function loop() {
+      amp += (el._tg - amp) * 0.09;
+      t += 0.028;
+      tb.setAttribute("baseFrequency", (0.011 + 0.005 * Math.sin(t)) + " " + (0.015 + 0.005 * Math.cos(t * 1.3)));
+      dm.setAttribute("scale", (amp * 55).toFixed(1));
+      el._amp = amp; el._t = t;
+      if (el._tg === 0 && amp < 0.01) {
+        el._raf = 0; el._wv = 0;
+        el.style.setProperty("backdrop-filter", el._u(el._id), "important");
+        el.style.setProperty("-webkit-backdrop-filter", el._u(el._id), "important");
+        return;
+      }
+      el._raf = requestAnimationFrame(loop);
+    })();
+  }
+
+  var ro = new ResizeObserver(function(es) { es.forEach(function(e) { apply(e.target); }); });
+  targets.forEach(function(el) {
+    apply(el);
+    ro.observe(el);
+    var lx = -999, ly = -999, lt = 0;
+    el.addEventListener("pointerenter", function(e) { ripple(el, e.clientX, e.clientY); lx = e.clientX; ly = e.clientY; lt = Date.now(); wave(el, true); });
+    el.addEventListener("pointermove", function(e) { var dx = e.clientX - lx, dy = e.clientY - ly; if (dx * dx + dy * dy > 4200 && Date.now() - lt > 240) { ripple(el, e.clientX, e.clientY); lx = e.clientX; ly = e.clientY; lt = Date.now(); } });
+    el.addEventListener("pointerleave", function() { wave(el, false); });
+  });
+})();
+</script>
+
 </body>
 </html>
