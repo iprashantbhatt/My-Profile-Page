@@ -1673,11 +1673,6 @@
             <path stroke-linecap="round" d="M10 4v1.5M10 18.5V20M4.3 6.3l1.1 1.1M14.6 16.6l1.1 1.1M2.5 12H4M15.5 7.5a5 5 0 0 0 0 9 5 5 0 0 1 0-9z" />
           </svg>
         </button>
-          <button id="themeTrigger" type="button" title="Switch Theme (Aurora Cosmic / X Lights Out / iosclear Daylight)" aria-label="Switch Theme" aria-expanded="false" class="liquid-glass liquid-glass-interactive w-11 h-10 rounded-full flex items-center justify-center cursor-pointer">iOS Clear<svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="10" cy="12" r="3.5" fill="currentColor" fill-opacity="0.25" />
-            <path stroke-linecap="round" d="M10 4v1.5M10 18.5V20M4.3 6.3l1.1 1.1M14.6 16.6l1.1 1.1M2.5 12H4M15.5 7.5a5 5 0 0 0 0 9 5 5 0 0 1 0-9z" />
-          </svg>
-        </button>
 
         <div id="indiaPill" title="Dehradun, Uttarakhand, India" class="liquid-glass rounded-full px-3.5 h-10 flex items-center gap-2.5 text-sm font-semibold select-none">
           <span class="w-5 h-3.5 rounded-[2px] overflow-hidden inline-flex flex-col shadow-sm border border-white/25">
@@ -2608,6 +2603,11 @@
       <span>Arctic Daylight</span>
       <span class="theme-check ml-auto text-sky-500 font-bold opacity-0">✓</span>
     </button>
+            <button type="button" data-theme-val="iosclear" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-sky-500/20 transition cursor-pointer">
+              <span class="w-3 h-3 rounded-full shrink-0 border border-slate-400/60" style="background:linear-gradient(135deg,#c4d0ff,#ffd9b3,#b8f0d3)"></span>
+              <span>iOS Clear</span>
+              <span class="theme-check ml-auto text-sky-600 font-bold opacity-0">&#10003;</span>
+            </button>
   </div>
 
   <!-- ========================================================================
@@ -2985,7 +2985,10 @@
             isLight: false
           };
         }
-        if (theme === 'arctic' || theme === 'light') {
+        if (theme === 'iosclear') {
+      return { bgTop: '#fafafc', bgBottom: '#e9e9ee', accent: '#6f86ff', isLight: true };
+    }
+    if (theme === 'arctic' || theme === 'light') {
           return {
             skyTop: '#e6f0fa',
             skyMid: '#edf5fc',
@@ -3900,6 +3903,62 @@
     el.addEventListener("pointermove", function(e) { var dx = e.clientX - lx, dy = e.clientY - ly; if (dx * dx + dy * dy > 4200 && Date.now() - lt > 240) { ripple(el, e.clientX, e.clientY); lx = e.clientX; ly = e.clientY; lt = Date.now(); } });
     el.addEventListener("pointerleave", function() { wave(el, false); });
   });
+})();
+</script>
+
+
+<script id="pb-iosclear-menu-hook">
+(function(){
+  function setIosClearTheme(themeName) {
+    if (!themeName) return;
+    document.documentElement.setAttribute("data-theme", themeName);
+    if (document.body) document.body.setAttribute("data-theme", themeName);
+    try {
+      localStorage.setItem("pb_theme", themeName);
+      localStorage.setItem("theme", themeName);
+    } catch (e) {}
+
+    var panel = document.getElementById("themePanel");
+    if (panel) {
+      panel.querySelectorAll(".theme-option").forEach(function(opt) {
+        var val = opt.getAttribute("data-theme-val");
+        var isMatch = (val === themeName);
+        opt.classList.toggle("is-active", isMatch);
+        opt.classList.toggle("bg-sky-500/20", isMatch);
+        var chk = opt.querySelector(".theme-check");
+        if (chk) {
+          chk.classList.toggle("opacity-100", isMatch);
+          chk.classList.toggle("opacity-0", !isMatch);
+        }
+      });
+    }
+  }
+
+  document.addEventListener("click", function(ev) {
+    var opt = ev.target.closest("#themePanel .theme-option[data-theme-val='iosclear'], [data-theme-val='iosclear']");
+    if (!opt) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    setIosClearTheme("iosclear");
+    var panel = document.getElementById("themePanel");
+    var trigger = document.getElementById("themeTrigger");
+    if (panel) {
+      panel.classList.remove("open", "is-open", "show", "active");
+      if (panel.style) panel.style.display = "";
+    }
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  }, true);
+
+  try {
+    var saved = localStorage.getItem("pb_theme") || localStorage.getItem("theme");
+    if (saved === "iosclear") {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function() { setIosClearTheme("iosclear"); });
+      } else {
+        setIosClearTheme("iosclear");
+      }
+    }
+  } catch (e) {}
 })();
 </script>
 
