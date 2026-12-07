@@ -1566,6 +1566,46 @@
       }
     }
 
+  
+    /* === MOBILE TOP GAP & MENU PANEL CLEAN FIX === */
+    @media (max-width: 768px) {
+      html, body {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        overflow-x: clip !important;
+      }
+      header {
+        margin-top: 0 !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+      }
+      main,
+      main > div:first-child,
+      main > section:first-child {
+        margin-top: 0 !important;
+        padding-top: 52px !important;
+      }
+      #themePanel:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
+        position: fixed !important;
+        top: 58px !important;
+        left: 12px !important;
+        right: 12px !important;
+        bottom: auto !important;
+        width: auto !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: min(58dvh, 300px) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+        padding: 10px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        transform: none !important;
+        z-index: 99999 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
