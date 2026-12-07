@@ -1345,9 +1345,140 @@
       to { transform: scale(16); opacity: 0; }
     }
 
+  
+    /* === NEW THEME: [data-theme="iosclear"] (Liquid Glass Profile Aesthetic) === */
+    .pb-iosclear-scene {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(1000px 640px at 20% -8%, #fafafc, transparent 70%),
+        radial-gradient(900px 600px at 100% 45%, #f3f3f7, transparent 70%),
+        #e9e9ee;
+    }
+    html[data-theme="iosclear"] .pb-iosclear-scene,
+    body[data-theme="iosclear"] .pb-iosclear-scene {
+      display: block;
+    }
+    html[data-theme="iosclear"] canvas,
+    body[data-theme="iosclear"] canvas {
+      opacity: 0.14 !important;
+    }
+
+    .pb-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.88;
+      will-change: transform;
+    }
+    .pb-orb-1 {
+      width: 54vmax; height: 54vmax; left: -14vmax; top: -12vmax;
+      background: radial-gradient(circle at 35% 35%, #c4d0ff, #8ea2ff);
+      animation: pbOrb1 26s ease-in-out infinite alternate;
+    }
+    .pb-orb-2 {
+      width: 42vmax; height: 42vmax; right: -12vmax; top: 14vh;
+      background: radial-gradient(circle at 40% 35%, #ffd9b3, #ff9fb8);
+      animation: pbOrb2 30s ease-in-out infinite alternate;
+    }
+    .pb-orb-3 {
+      width: 38vmax; height: 38vmax; left: 12vw; bottom: -14vmax;
+      background: radial-gradient(circle at 40% 40%, #b8f0d3, #62d6b2);
+      animation: pbOrb3 28s ease-in-out infinite alternate;
+    }
+    .pb-orb-4 {
+      width: 28vmax; height: 28vmax; right: 8vw; bottom: 6vh;
+      background: radial-gradient(circle at 40% 40%, #ffc2e6, #c58cff);
+      animation: pbOrb4 24s ease-in-out infinite alternate;
+    }
+    .pb-orb-5 {
+      width: 22vmax; height: 22vmax; left: 38vw; top: 34vh;
+      background: radial-gradient(circle at 40% 40%, #fff0a8, #ffbe6b);
+      animation: pbOrb5 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes pbOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      30% { transform: translate(42vw, 8vh) scale(1.18); }
+      65% { transform: translate(18vw, 48vh) scale(0.92); }
+      100% { transform: translate(54vw, 30vh) scale(1.12); }
+    }
+    @keyframes pbOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(-44vw, 18vh) scale(0.92); }
+      70% { transform: translate(-16vw, -10vh) scale(1.18); }
+      100% { transform: translate(-52vw, 42vh) scale(1); }
+    }
+    @keyframes pbOrb3 {
+      0% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(42vw, -26vh) scale(1.18); }
+      70% { transform: translate(60vw, -8vh) scale(0.92); }
+      100% { transform: translate(22vw, -40vh) scale(1.08); }
+    }
+    @keyframes pbOrb4 {
+      0% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(-48vw, -20vh) scale(1.18); }
+      75% { transform: translate(-26vw, -44vh) scale(0.92); }
+      100% { transform: translate(-54vw, -10vh) scale(1.08); }
+    }
+    @keyframes pbOrb5 {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-32vw, 26vh) scale(1.25); }
+      66% { transform: translate(28vw, -10vh) scale(0.92); }
+      100% { transform: translate(-8vw, 36vh) scale(1.18); }
+    }
+
+    [data-theme="iosclear"] {
+      color-scheme: light;
+      color: #232a45;
+    }
+    [data-theme="iosclear"] h1,
+    [data-theme="iosclear"] h2,
+    [data-theme="iosclear"] h3,
+    [data-theme="iosclear"] .text-white,
+    [data-theme="iosclear"] .text-slate-100,
+    [data-theme="iosclear"] .text-slate-200 {
+      color: #232a45 !important;
+    }
+    [data-theme="iosclear"] .text-slate-300,
+    [data-theme="iosclear"] .text-slate-400,
+    [data-theme="iosclear"] .text-zinc-400 {
+      color: #6c7390 !important;
+    }
+    [data-theme="iosclear"] .liquid-glass,
+    [data-theme="iosclear"] .glass-card,
+    [data-theme="iosclear"] .glass-panel,
+    [data-theme="iosclear"] .glass-pill {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.34),
+        rgba(255, 255, 255, 0.08) 48%,
+        rgba(255, 255, 255, 0.22)
+      ) !important;
+      color: #232a45 !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(4px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(4px) saturate(165%) !important;
+      box-shadow:
+        inset 6px 8px 12px -6px rgba(255, 255, 255, 0.95),
+        inset -6px -8px 12px -6px rgba(255, 255, 255, 0.72),
+        0 18px 34px -10px rgba(122, 130, 165, 0.32) !important;
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
+  <div class="pb-iosclear-scene" aria-hidden="true">
+    <i class="pb-orb pb-orb-1"></i>
+    <i class="pb-orb pb-orb-2"></i>
+    <i class="pb-orb pb-orb-3"></i>
+    <i class="pb-orb pb-orb-4"></i>
+    <i class="pb-orb pb-orb-5"></i>
+  </div>
 <svg width=\"0\" height=\"0\" style=\"position:absolute;pointer-events:none\" aria-hidden=\"true\"><defs id=\"defs\"></defs></svg>
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
