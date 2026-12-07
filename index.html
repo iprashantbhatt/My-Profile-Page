@@ -1367,6 +1367,7 @@
     body[data-theme="iosclear"] canvas {
       opacity: 0.14 !important;
     }
+    html, body { margin-top: 0 !important; }
 
     .pb-orb {
       position: absolute;
@@ -3909,20 +3910,21 @@
 
 <script id="pb-iosclear-menu-hook">
 (function(){
-  function setIosClearTheme(themeName) {
+  function syncThemeState(themeName) {
     if (!themeName) return;
-    document.documentElement.setAttribute("data-theme", themeName);
-    if (document.body) document.body.setAttribute("data-theme", themeName);
-    try {
-      localStorage.setItem("pb_theme", themeName);
-      localStorage.setItem("theme", themeName);
-    } catch (e) {}
+    // Keep <html> as single source of truth; clear stale attribute on <body>
+    if (document.body && document.body.hasAttribute("data-theme")) {
+      document.body.removeAttribute("data-theme");
+    }
+    if (document.documentElement.getAttribute("data-theme") !== themeName) {
+      document.documentElement.setAttribute("data-theme", themeName);
+    }
 
     var panel = document.getElementById("themePanel");
     if (panel) {
       panel.querySelectorAll(".theme-option").forEach(function(opt) {
         var val = opt.getAttribute("data-theme-val");
-        var isMatch = (val === themeName);
+        var isMatch = (val === themeName) || (themeName === "dark" && val === "xlitesout") || (themeName === "light" && val === "arctic");
         opt.classList.toggle("is-active", isMatch);
         opt.classList.toggle("bg-sky-500/20", isMatch);
         var chk = opt.querySelector(".theme-check");
@@ -3934,29 +3936,53 @@
     }
   }
 
+  // Watch <html> data-theme changes so switching BACK to Aurora / X Lights Out / Arctic works seamlessly
+  var obs = new MutationObserver(function(muts) {
+    muts.forEach(function(m) {
+      if (m.attributeName === "data-theme") {
+        var cur = document.documentElement.getAttribute("data-theme");
+        if (cur) syncThemeState(cur);
+      }
+    });
+  });
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // Handle click on ANY .theme-option cleanly
   document.addEventListener("click", function(ev) {
-    var opt = ev.target.closest("#themePanel .theme-option[data-theme-val='iosclear'], [data-theme-val='iosclear']");
+    var opt = ev.target.closest("#themePanel .theme-option[data-theme-val]");
     if (!opt) return;
-    ev.preventDefault();
-    ev.stopPropagation();
-    setIosClearTheme("iosclear");
-    var panel = document.getElementById("themePanel");
-    var trigger = document.getElementById("themeTrigger");
-    if (panel) {
-      panel.classList.remove("open", "is-open", "show", "active");
-      if (panel.style) panel.style.display = "";
+    var chosen = opt.getAttribute("data-theme-val");
+    if (!chosen) return;
+
+    if (chosen === "iosclear") {
+      ev.preventDefault();
+      ev.stopPropagation();
+      try {
+        localStorage.setItem("pb_theme", "iosclear");
+        localStorage.setItem("theme", "iosclear");
+      } catch (e) {}
+      syncThemeState("iosclear");
+      var panel = document.getElementById("themePanel");
+      var trigger = document.getElementById("themeTrigger");
+      if (panel) {
+        panel.classList.remove("open", "is-open", "show", "active");
+        if (panel.style) panel.style.display = "";
+      }
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    } else {
+      // Returning to built-in themes: clear iosclear storage & sync immediately
+      try {
+        if (localStorage.getItem("pb_theme") === "iosclear") localStorage.setItem("pb_theme", chosen);
+        if (localStorage.getItem("theme") === "iosclear") localStorage.setItem("theme", chosen);
+      } catch (e) {}
+      setTimeout(function() { syncThemeState(chosen); }, 0);
     }
-    if (trigger) trigger.setAttribute("aria-expanded", "false");
   }, true);
 
   try {
     var saved = localStorage.getItem("pb_theme") || localStorage.getItem("theme");
     if (saved === "iosclear") {
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", function() { setIosClearTheme("iosclear"); });
-      } else {
-        setIosClearTheme("iosclear");
-      }
+      syncThemeState("iosclear");
     }
   } catch (e) {}
 })();
