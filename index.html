@@ -1470,6 +1470,64 @@
         0 18px 34px -10px rgba(122, 130, 165, 0.32) !important;
     }
 
+  
+    /* === FINALIZED SCROLLABLE VERTICAL MENU LIST === */
+    #themePanel,
+    [role="menu"] {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: min(62dvh, 320px) !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+    }
+
+    #themePanel::-webkit-scrollbar,
+    [role="menu"]::-webkit-scrollbar {
+      width: 4px;
+    }
+    #themePanel::-webkit-scrollbar-track,
+    [role="menu"]::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 8px 0;
+    }
+    #themePanel::-webkit-scrollbar-thumb,
+    [role="menu"]::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+    }
+
+    #themePanel .theme-option,
+    [role="menu"] [role="menuitem"],
+    [role="menu"] button,
+    [role="menu"] a {
+      flex-shrink: 0;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      #themePanel,
+      [role="menu"] {
+        position: fixed !important;
+        top: 66px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: min(264px, calc(100vw - 24px)) !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: min(58dvh, 290px) !important;
+        padding: 10px !important;
+        box-sizing: border-box !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
