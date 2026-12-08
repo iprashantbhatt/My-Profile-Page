@@ -2822,20 +2822,21 @@
        ROOT-LEVEL THEME SELECTOR PORTAL (FIXED Z-INDEX 99999)
        ======================================================================== -->
   <div id="themePanel" role="menu" aria-label="Choose Theme" class="theme-panel liquid-glass w-56 rounded-2xl p-2.5 shadow-2xl">
-    <div class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1.5 opacity-75 border-b border-white/15 mb-1">
+        <div class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1.5 opacity-75 border-b border-white/15 mb-1">
       Appearance
     </div>
-    <button type="button" data-theme-val="aurora" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-sky-500/20 transition cursor-pointer">
+          <div id="pbAllThemesContainer" data-pb-theme-group="all" class="flex flex-col gap-1 w-full">
+            <button type="button" data-theme-val="aurora" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-sky-500/20 transition cursor-pointer">
       <span class="w-5 h-5 rounded-md bg-gradient-to-br from-[#00f5b8] via-[#38bdf8] to-[#8b5cf6] shadow border border-white/40"></span>
       <span>Aurora Cosmic</span>
       <span class="theme-check ml-auto text-emerald-400 font-bold">✓</span>
     </button>
-    <button type="button" data-theme-val="xlitesout" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-sky-500/20 transition cursor-pointer">
+            <button type="button" data-theme-val="xlitesout" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-sky-500/20 transition cursor-pointer">
       <span class="w-5 h-5 rounded-md bg-black shadow border border-[#2f3336] flex items-center justify-center text-[10px] text-white font-bold">𝕏</span>
       <span>X Lights Out</span>
       <span class="theme-check ml-auto text-sky-400 font-bold opacity-0">✓</span>
     </button>
-    <button type="button" data-theme-val="arctic" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-sky-500/20 transition cursor-pointer">
+            <button type="button" data-theme-val="arctic" class="theme-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-sky-500/20 transition cursor-pointer">
       <span class="w-5 h-5 rounded-md bg-gradient-to-br from-sky-300 via-white to-blue-500 shadow border border-white"></span>
       <span>Arctic Daylight</span>
       <span class="theme-check ml-auto text-sky-500 font-bold opacity-0">✓</span>
@@ -2850,7 +2851,8 @@
               <span>iOS Clear Dark</span>
               <span class="theme-check ml-auto text-sky-400 font-bold opacity-0">&#10003;</span>
             </button>
-  </div>
+          </div>
+        </div>
 
   <!-- ========================================================================
        PROJECT USE-CASE & ARCHITECTURE LIQUID GLASS MODAL
@@ -4149,87 +4151,6 @@
 </script>
 
 
-<script id="pb-iosclear-menu-hook">
-(function(){
-  function syncThemeState(themeName) {
-    if (!themeName) return;
-    // Keep <html> as single source of truth; clear stale attribute on <body>
-    if (document.body && document.body.hasAttribute("data-theme")) {
-      document.body.removeAttribute("data-theme");
-    }
-    if (document.documentElement.getAttribute("data-theme") !== themeName) {
-      document.documentElement.setAttribute("data-theme", themeName);
-    }
-
-    var panel = document.getElementById("themePanel");
-    if (panel) {
-      panel.querySelectorAll(".theme-option").forEach(function(opt) {
-        var val = opt.getAttribute("data-theme-val");
-        var isMatch = (val === themeName) || (themeName === "dark" && val === "xlitesout") || (themeName === "light" && val === "arctic");
-        opt.classList.toggle("is-active", isMatch);
-        opt.classList.toggle("bg-sky-500/20", isMatch);
-        var chk = opt.querySelector(".theme-check");
-        if (chk) {
-          chk.classList.toggle("opacity-100", isMatch);
-          chk.classList.toggle("opacity-0", !isMatch);
-        }
-      });
-    }
-  }
-
-  // Watch <html> data-theme changes so switching BACK to Aurora / X Lights Out / Arctic works seamlessly
-  var obs = new MutationObserver(function(muts) {
-    muts.forEach(function(m) {
-      if (m.attributeName === "data-theme") {
-        var cur = document.documentElement.getAttribute("data-theme");
-        if (cur) syncThemeState(cur);
-      }
-    });
-  });
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-  // Handle click on ANY .theme-option cleanly
-  document.addEventListener("click", function(ev) {
-    var opt = ev.target.closest("#themePanel .theme-option[data-theme-val]");
-    if (!opt) return;
-    var chosen = opt.getAttribute("data-theme-val");
-    if (!chosen) return;
-
-    if (chosen === "iosclear" || chosen === "iosclear-dark") {
-      ev.preventDefault();
-      ev.stopPropagation();
-      try {
-        localStorage.setItem("pb_theme", chosen);
-        localStorage.setItem("theme", chosen);
-      } catch (e) {}
-      syncThemeState(saved);
-      var panel = document.getElementById("themePanel");
-      var trigger = document.getElementById("themeTrigger");
-      if (panel) {
-        panel.classList.remove("open", "is-open", "show", "active");
-        if (panel.style) panel.style.display = "";
-      }
-      if (trigger) trigger.setAttribute("aria-expanded", "false");
-    } else {
-      // Returning to built-in themes: clear iosclear storage & sync immediately
-      try {
-        if (localStorage.getItem("pb_theme") === "iosclear") localStorage.setItem("pb_theme", chosen);
-        if (localStorage.getItem("theme") === "iosclear") localStorage.setItem("theme", chosen);
-      } catch (e) {}
-      setTimeout(function() { syncThemeState(chosen); }, 0);
-    }
-  }, true);
-
-  try {
-    var saved = localStorage.getItem("pb_theme") || localStorage.getItem("theme");
-    if (saved === "iosclear" || saved === "iosclear-dark") {
-      syncThemeState(saved);
-    }
-  } catch (e) {}
-})();
-</script>
-
-
   <svg width="0" height="0" style="position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true"><defs id="defs"></defs></svg>
   <div class="pb-iosclear-scene" aria-hidden="true">
     <i class="pb-orb pb-orb-1"></i>
@@ -4245,6 +4166,81 @@
     <button type="button" onclick="var t=document.getElementById('themeTrigger');if(t)t.click();">Theme</button>
     <button type="button" onclick="if(typeof openContactDrawer==='function')openContactDrawer();">Contact</button>
   </nav>
+
+
+<script id="pb-unified-theme-container-js">
+(function(){
+  var container = document.getElementById("pbAllThemesContainer") || document.getElementById("themePanel");
+  if (!container) return;
+
+  var VALID = ["aurora", "xlitesout", "arctic", "iosclear", "iosclear-dark"];
+  function norm(v) {
+    if (!v) return null;
+    var t = String(v).trim().toLowerCase();
+    if (t === "dark") return "xlitesout";
+    if (t === "light") return "arctic";
+    return VALID.indexOf(t) > -1 ? t : null;
+  }
+
+  function applyUnifiedTheme(raw) {
+    var theme = norm(raw) || "aurora";
+    if (document.body && document.body.hasAttribute("data-theme")) {
+      document.body.removeAttribute("data-theme");
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("pb-cosmic-theme", theme);
+      localStorage.setItem("pb_theme", theme);
+      localStorage.setItem("theme", theme);
+    } catch (e) {}
+
+    container.querySelectorAll(".theme-option").forEach(function(opt) {
+      var val = norm(opt.getAttribute("data-theme-val") || opt.dataset.themeVal);
+      var active = (val === theme);
+      opt.classList.toggle("is-active", active);
+      opt.classList.toggle("active", active);
+      opt.classList.toggle("bg-sky-500/20", active);
+      var chk = opt.querySelector(".theme-check");
+      if (chk) {
+        chk.style.opacity = active ? "1" : "0";
+        chk.classList.toggle("opacity-100", active);
+        chk.classList.toggle("opacity-0", !active);
+      }
+    });
+
+    var qIcon = document.getElementById("xQuickIcon");
+    if (qIcon) {
+      if (theme === "xlitesout") {
+        qIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>';
+      } else {
+        qIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
+      }
+    }
+  }
+
+  window.applyUnifiedTheme = applyUnifiedTheme;
+
+  container.addEventListener("click", function(ev) {
+    var opt = ev.target.closest(".theme-option");
+    if (!opt || !container.contains(opt)) return;
+    var chosen = norm(opt.getAttribute("data-theme-val") || opt.dataset.themeVal);
+    if (!chosen) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    applyUnifiedTheme(chosen);
+    var panel = document.getElementById("themePanel");
+    var trigger = document.getElementById("themeTrigger");
+    if (panel) panel.classList.remove("open", "is-open", "show", "active");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  });
+
+  var saved = null;
+  try {
+    saved = norm(localStorage.getItem("pb-cosmic-theme") || localStorage.getItem("pb_theme") || localStorage.getItem("theme"));
+  } catch (e) {}
+  applyUnifiedTheme(saved || document.documentElement.getAttribute("data-theme") || "aurora");
+})();
+</script>
 
 </body>
 </html>
