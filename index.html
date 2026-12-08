@@ -1713,6 +1713,47 @@
       }
     }
 
+  
+    /* === SINGLE-ROW HEADER & TIGHT TOP MARGIN FIX === */
+    header {
+      margin-top: 0 !important;
+      padding-top: 2px !important;
+      padding-bottom: 2px !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    header nav {
+      width: auto !important;
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+    }
+    header nav > div {
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      scrollbar-width: none;
+    }
+    header nav > div::-webkit-scrollbar {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      html, body {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+      header .nav-btn {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        font-size: 12px !important;
+      }
+      main,
+      main > div:first-child,
+      main > section:first-child {
+        margin-top: 0 !important;
+        padding-top: 6px !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
@@ -1857,7 +1898,7 @@
   <div class="ambient-vignette"></div>
 
   <!-- Main Spatial Cockpit Container -->
-  <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 flex flex-col gap-5">
+  <div class="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 pb-8 flex flex-col gap-3.5">
 
     <!-- ========================================================================
          2. FLOATING TOP PILL NAVBAR (MINIMALIST CENTER NAV + RIGHT THEME/INDIA)
@@ -1865,7 +1906,7 @@
     <header class="boot-reveal-item boot-delay-1 relative z-[1000] flex flex-wrap items-center justify-between gap-3">
       <div class="hidden lg:block lg:w-36" aria-hidden="true"></div>
 
-      <nav aria-label="Primary Navigation" class="order-2 lg:order-1 w-full lg:w-auto flex justify-center">
+      <nav aria-label="Primary Navigation" class="order-2 lg:order-1 flex-1 min-w-0 flex justify-center">
         <div class="liquid-glass rounded-full p-1.5 flex items-center gap-1 overflow-x-auto max-w-full">
           <a href="#home" data-nav="home" onclick="activateNav('home')" class="nav-btn nav-pill-active px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-2 transition-all shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
