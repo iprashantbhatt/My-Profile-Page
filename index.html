@@ -1714,37 +1714,29 @@
     }
 
   
-    /* === CLEAN ZERO TOP GAP (MOBILE & DESKTOP) === */
+    /* === UPPER TO PROFILE/HERO CLEAN TOP SPACING === */
     html,
     body {
-      margin: 0 !important;
-      padding-top: 0 !important;
-    }
-    body > div,
-    body > main,
-    header,
-    header + div,
-    header + main,
-    header + section,
-    main,
-    main > div:first-child,
-    main > section:first-child {
       margin-top: 0 !important;
       padding-top: 0 !important;
     }
     header {
-      padding-top: 4px !important;
-      padding-bottom: 4px !important;
+      top: 0 !important;
+      margin-top: 0 !important;
+      padding-top: 2px !important;
+      padding-bottom: 2px !important;
       min-height: 0 !important;
+    }
+    #home,
+    .hero {
+      margin-top: 0 !important;
     }
     @media (max-width: 768px) {
       header > div[aria-hidden="true"] {
         display: none !important;
       }
-      header {
-        top: 0 !important;
-        padding-top: 2px !important;
-        padding-bottom: 2px !important;
+      .hero {
+        padding-top: max(8px, env(safe-area-inset-top)) !important;
       }
     }
 
@@ -1892,7 +1884,7 @@
   <div class="ambient-vignette"></div>
 
   <!-- Main Spatial Cockpit Container -->
-  <div class="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 pt-2 pb-8 flex flex-col gap-3.5">
+  <div class="relative z-10 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 pt-0 pb-8 flex flex-col gap-2">
 
     <!-- ========================================================================
          2. FLOATING TOP PILL NAVBAR (MINIMALIST CENTER NAV + RIGHT THEME/INDIA)
