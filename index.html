@@ -1927,6 +1927,35 @@
       }
     }
 
+  
+    /* === EXACT MOBILE TOP GAP FIX (<= 768px) === */
+    @media (max-width: 768px) {
+      html, body {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+      header > div[aria-hidden="true"] {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+      header {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        min-height: 0 !important;
+      }
+      body > div[class*="z-10"],
+      body > div[class*="relative"],
+      main,
+      main > section:first-child,
+      main > div:first-child {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
