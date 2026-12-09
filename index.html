@@ -4265,12 +4265,10 @@
   </nav>
 
 
-<script id="pb-unified-theme-container-js">
+<script id="pb-clean-theme-and-panel-fix">
 (function(){
-  var container = document.getElementById("pbAllThemesContainer") || document.getElementById("themePanel");
-  if (!container) return;
-
   var VALID = ["aurora", "xlitesout", "arctic", "iosclear", "iosclear-dark"];
+
   function norm(v) {
     if (!v) return null;
     var t = String(v).trim().toLowerCase();
@@ -4279,35 +4277,74 @@
     return VALID.indexOf(t) > -1 ? t : null;
   }
 
-  function applyUnifiedTheme(raw) {
+  function getPanel() {
+    return document.getElementById("themePanel");
+  }
+
+  function getTrigger() {
+    return document.getElementById("themeTrigger");
+  }
+
+  function isPanelOpen(panel) {
+    if (!panel) return false;
+    if (panel.classList.contains("hidden")) return false;
+    var disp = window.getComputedStyle(panel).display;
+    return disp !== "none";
+  }
+
+  function setPanelOpen(open) {
+    var panel = getPanel();
+    var trigger = getTrigger();
+    if (!panel) return;
+    if (open) {
+      panel.classList.remove("hidden", "closed");
+      panel.classList.add("open", "is-open", "show");
+      panel.style.removeProperty("display");
+      if (window.getComputedStyle(panel).display === "none") {
+        panel.style.display = "block";
+      }
+      if (trigger) trigger.setAttribute("aria-expanded", "true");
+    } else {
+      panel.classList.remove("open", "is-open", "show", "active");
+      panel.classList.add("hidden");
+      panel.style.display = "none";
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function applyThemeNow(raw) {
     var theme = norm(raw) || "aurora";
     if (document.body && document.body.hasAttribute("data-theme")) {
       document.body.removeAttribute("data-theme");
     }
     document.documentElement.setAttribute("data-theme", theme);
+
     try {
       localStorage.setItem("pb-cosmic-theme", theme);
       localStorage.setItem("pb_theme", theme);
       localStorage.setItem("theme", theme);
     } catch (e) {}
 
-    container.querySelectorAll(".theme-option").forEach(function(opt) {
-      var val = norm(opt.getAttribute("data-theme-val") || opt.dataset.themeVal);
-      var active = (val === theme);
-      opt.classList.toggle("is-active", active);
-      opt.classList.toggle("active", active);
-      opt.classList.toggle("bg-sky-500/20", active);
-      var chk = opt.querySelector(".theme-check");
-      if (chk) {
-        chk.style.opacity = active ? "1" : "0";
-        chk.classList.toggle("opacity-100", active);
-        chk.classList.toggle("opacity-0", !active);
-      }
-    });
+    var panel = getPanel();
+    if (panel) {
+      panel.querySelectorAll(".theme-option").forEach(function(opt) {
+        var val = norm(opt.getAttribute("data-theme-val") || opt.dataset.themeVal);
+        var active = (val === theme);
+        opt.classList.toggle("is-active", active);
+        opt.classList.toggle("active", active);
+        opt.classList.toggle("bg-sky-500/20", active);
+        var chk = opt.querySelector(".theme-check");
+        if (chk) {
+          chk.style.opacity = active ? "1" : "0";
+          chk.classList.toggle("opacity-100", active);
+          chk.classList.toggle("opacity-0", !active);
+        }
+      });
+    }
 
     var qIcon = document.getElementById("xQuickIcon");
     if (qIcon) {
-      if (theme === "xlitesout") {
+      if (theme === "xlitesout" || theme === "iosclear-dark") {
         qIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>';
       } else {
         qIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
@@ -4315,27 +4352,63 @@
     }
   }
 
-  window.applyUnifiedTheme = applyUnifiedTheme;
+  window.applyTheme = applyThemeNow;
+  window.applyUnifiedTheme = applyThemeNow;
+  window.setThemePanelOpen = setPanelOpen;
 
-  container.addEventListener("click", function(ev) {
-    var opt = ev.target.closest(".theme-option");
-    if (!opt || !container.contains(opt)) return;
-    var chosen = norm(opt.getAttribute("data-theme-val") || opt.dataset.themeVal);
-    if (!chosen) return;
-    ev.preventDefault();
-    ev.stopPropagation();
-    applyUnifiedTheme(chosen);
-    var panel = document.getElementById("themePanel");
-    var trigger = document.getElementById("themeTrigger");
-    if (panel) panel.classList.remove("open", "is-open", "show", "active");
-    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  document.addEventListener("click", function(ev) {
+    var trigger = getTrigger();
+    var panel = getPanel();
+
+    // 1. Trigger button toggle
+    if (trigger && (ev.target === trigger || trigger.contains(ev.target))) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      setPanelOpen(!isPanelOpen(panel));
+      return;
+    }
+
+    // 2. Theme option click inside panel
+    var opt = ev.target.closest("#themePanel .theme-option");
+    if (opt && panel && panel.contains(opt)) {
+      var chosen = norm(opt.getAttribute("data-theme-val") || opt.dataset.themeVal);
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      if (chosen) applyThemeNow(chosen);
+      setPanelOpen(false);
+      return;
+    }
+
+    // 3. Outside click closes panel
+    if (panel && isPanelOpen(panel) && !panel.contains(ev.target)) {
+      setPanelOpen(false);
+    }
+  }, true);
+
+  document.addEventListener("keydown", function(ev) {
+    if (ev.key === "Escape") {
+      setPanelOpen(false);
+    }
   });
 
-  var saved = null;
-  try {
-    saved = norm(localStorage.getItem("pb-cosmic-theme") || localStorage.getItem("pb_theme") || localStorage.getItem("theme"));
-  } catch (e) {}
-  applyUnifiedTheme(saved || document.documentElement.getAttribute("data-theme") || "aurora");
+  function init() {
+    var saved = null;
+    try {
+      saved = norm(
+        localStorage.getItem("pb-cosmic-theme") ||
+        localStorage.getItem("pb_theme") ||
+        localStorage.getItem("theme")
+      );
+    } catch (e) {}
+    applyThemeNow(saved || document.documentElement.getAttribute("data-theme") || "aurora");
+    setPanelOpen(false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
 </script>
 
