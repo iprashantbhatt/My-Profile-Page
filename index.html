@@ -1714,120 +1714,13 @@
     }
 
   
-    /* === SINGLE-ROW HEADER & TIGHT TOP MARGIN FIX === */
-    header {
-      margin-top: 0 !important;
-      padding-top: 2px !important;
-      padding-bottom: 2px !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      gap: 6px !important;
-    }
-    header nav {
-      width: auto !important;
-      min-width: 0 !important;
-      flex: 1 1 auto !important;
-    }
-    header nav > div {
-      max-width: 100% !important;
-      overflow-x: auto !important;
-      scrollbar-width: none;
-    }
-    header nav > div::-webkit-scrollbar {
-      display: none;
-    }
-    @media (max-width: 768px) {
-      html, body {
-        margin-top: 0 !important;
-        padding-top: 0 !important;
-      }
-      header .nav-btn {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        font-size: 12px !important;
-      }
-      main,
-      main > div:first-child,
-      main > section:first-child {
-        margin-top: 0 !important;
-        padding-top: 6px !important;
-      }
-    }
-
-  
-    /* === MOBILE CLEAR GLASS MENU PANEL ONLY (<= 768px) === */
-    @media (max-width: 768px) {
-      #themePanel {
-        transform-origin: top right !important;
-        transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-      }
-      #themePanel:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
-        position: fixed !important;
-        top: 56px !important;
-        right: 12px !important;
-        left: auto !important;
-        width: min(244px, calc(100vw - 24px)) !important;
-        max-height: min(62dvh, 320px) !important;
-        border-radius: 24px !important;
-        padding: 8px !important;
-        z-index: 99999 !important;
-        background: linear-gradient(
-          155deg,
-          rgba(255, 255, 255, 0.26),
-          rgba(255, 255, 255, 0.07) 52%,
-          rgba(186, 230, 253, 0.14)
-        ) !important;
-        border: 1px solid rgba(255, 255, 255, 0.52) !important;
-        backdrop-filter: blur(14px) saturate(195%) !important;
-        -webkit-backdrop-filter: blur(14px) saturate(195%) !important;
-        box-shadow:
-          inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78),
-          inset 0 -1.5px 2px rgba(255, 255, 255, 0.22),
-          0 22px 46px -12px rgba(15, 23, 42, 0.42) !important;
-        transform: scale(1) translateY(0) !important;
-        opacity: 1 !important;
-      }
-      html[data-theme="xlitesout"] #themePanel:not(.hidden):not([style*="display: none"]):not([style*="display:none"]),
-      html[data-theme="iosclear-dark"] #themePanel:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
-        background: linear-gradient(
-          155deg,
-          rgba(255, 255, 255, 0.16),
-          rgba(15, 23, 42, 0.28) 55%,
-          rgba(125, 211, 252, 0.12)
-        ) !important;
-        border-color: rgba(255, 255, 255, 0.34) !important;
-        box-shadow:
-          inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
-          inset 0 -1px 2px rgba(125, 211, 252, 0.22),
-          0 22px 46px -12px rgba(0, 0, 0, 0.65) !important;
-      }
-      #themePanel .theme-option {
-        border-radius: 16px !important;
-        padding: 9px 11px !important;
-        gap: 10px !important;
-        font-size: 13px !important;
-        font-weight: 500 !important;
-      }
-    }
-
-  
-    /* === HIDE TOP NAV ON MOBILE ONLY (<= 768px) === */
-    @media (max-width: 768px) {
-      header nav,
-      header [aria-label="Primary Navigation"] {
-        display: none !important;
-      }
-    }
-
-  
-    /* === REMOVE TOP GAP ON BOTH MOBILE & DESKTOP === */
+    /* === CLEAN ZERO TOP GAP (MOBILE & DESKTOP) === */
     html,
     body {
       margin-top: 0 !important;
       padding-top: 0 !important;
     }
-    body > div[class*="z-10"],
-    body > div[class*="relative"],
+    body > div,
     body > main,
     header,
     header + div,
@@ -1839,17 +1732,19 @@
       margin-top: 0 !important;
       padding-top: 0 !important;
     }
+    header {
+      padding-top: 4px !important;
+      padding-bottom: 4px !important;
+      min-height: 0 !important;
+    }
     @media (max-width: 768px) {
       header > div[aria-hidden="true"] {
         display: none !important;
-        width: 0 !important;
-        height: 0 !important;
       }
       header {
         top: 0 !important;
         padding-top: 2px !important;
         padding-bottom: 2px !important;
-        min-height: 0 !important;
       }
     }
 
