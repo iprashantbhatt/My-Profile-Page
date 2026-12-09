@@ -1810,6 +1810,15 @@
       }
     }
 
+  
+    /* === HIDE TOP NAV ON MOBILE ONLY (<= 768px) === */
+    @media (max-width: 768px) {
+      header nav,
+      header [aria-label="Primary Navigation"] {
+        display: none !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
