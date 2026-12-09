@@ -1907,6 +1907,26 @@
       }
     }
 
+  
+    /* === KILL MOBILE TOP GAP ONLY (<= 768px) === */
+    @media (max-width: 768px) {
+      html,
+      body {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+      body > div,
+      body > main,
+      header,
+      header + div,
+      header + main,
+      header + section,
+      .relative.z-10 {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
