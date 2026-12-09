@@ -1819,6 +1819,29 @@
       }
     }
 
+  
+    /* === SAFE MOBILE TOP GAP FIX (<= 768px) === */
+    @media (max-width: 768px) {
+      html, body {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+      header {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        min-height: 0 !important;
+        gap: 4px !important;
+      }
+      header + div,
+      header + main,
+      header + section {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
