@@ -1842,6 +1842,71 @@
       }
     }
 
+  
+    /* === 3D HIGH-THICKNESS iOS CLEAR LIQUID GLASS BOTTOM DOCK (<= 768px) === */
+    @media (max-width: 768px) {
+      .pb-mobile-dock {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
+        height: 58px !important;
+        padding: 4px 8px !important;
+        border-radius: 999px !important;
+        gap: 4px !important;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.34) 0%,
+          rgba(255, 255, 255, 0.10) 48%,
+          rgba(186, 230, 253, 0.18) 100%
+        ) !important;
+        border: 1.5px solid rgba(255, 255, 255, 0.68) !important;
+        backdrop-filter: blur(18px) saturate(210%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(210%) !important;
+        box-shadow:
+          inset 0 2.5px 2px rgba(255, 255, 255, 0.90),
+          inset 0 -3px 3px rgba(255, 255, 255, 0.34),
+          inset 2px 0 3px rgba(255, 255, 255, 0.28),
+          inset -2px 0 3px rgba(255, 255, 255, 0.28),
+          0 16px 34px -8px rgba(15, 23, 42, 0.42),
+          0 4px 10px -2px rgba(15, 23, 42, 0.22) !important;
+      }
+      html[data-theme="xlitesout"] .pb-mobile-dock,
+      html[data-theme="iosclear-dark"] .pb-mobile-dock {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(15, 23, 42, 0.36) 52%,
+          rgba(125, 211, 252, 0.16) 100%
+        ) !important;
+        border: 1.5px solid rgba(255, 255, 255, 0.42) !important;
+        box-shadow:
+          inset 0 2.5px 2px rgba(255, 255, 255, 0.62),
+          inset 0 -3px 3px rgba(125, 211, 252, 0.28),
+          inset 2px 0 3px rgba(255, 255, 255, 0.20),
+          inset -2px 0 3px rgba(255, 255, 255, 0.20),
+          0 18px 38px -8px rgba(0, 0, 0, 0.72),
+          0 5px 12px -2px rgba(0, 0, 0, 0.45) !important;
+      }
+      .pb-mobile-dock button,
+      .pb-mobile-dock a {
+        height: 44px !important;
+        padding: 0 13px !important;
+        border-radius: 999px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.01em !important;
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms ease, box-shadow 150ms ease !important;
+      }
+      .pb-mobile-dock button:active,
+      .pb-mobile-dock a:active {
+        transform: scale(0.94) !important;
+        background: rgba(255, 255, 255, 0.24) !important;
+        box-shadow:
+          inset 0 2px 4px rgba(15, 23, 42, 0.25),
+          inset 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400/30">
