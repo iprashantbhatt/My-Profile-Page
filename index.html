@@ -4073,7 +4073,7 @@
   var targets = Array.prototype.slice.call(document.querySelectorAll(".portrait-glass-squircle-shell"));
   if (!targets.length) return;
 
-  function ripple(el, x, y) {
+  function ripple(el, x, y) { return;
     var r = el.querySelector(":scope > .rip");
     if (!r) { r = document.createElement("span"); r.className = "rip"; el.appendChild(r); }
     var bb = el.getBoundingClientRect();
@@ -4138,7 +4138,7 @@
     el.style.setProperty("-webkit-backdrop-filter", el._u(el._wv ? id + "w" : id), "important");
   }
 
-  function wave(el, on) {
+  function wave(el, on) { return;
     if (!ok || !el._id) return;
     el._tg = on ? 1 : 0;
     if (el._raf) return;
