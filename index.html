@@ -4190,7 +4190,7 @@
   <nav class="pb-mobile-dock" aria-label="Quick App Dock">
     <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Home</a>
     <a href="#projects">Work</a>
-    <button type="button" onclick="var t=document.getElementById('themeTrigger');if(t)t.click();">Theme</button>
+    <button type="button" data-pb-theme onclick="event.stopPropagation();var t=document.getElementById('themeTrigger');if(t)t.click();">Theme</button>
     <button type="button" onclick="if(typeof openContactDrawer==='function')openContactDrawer();">Contact</button>
   </nav>
 
@@ -4310,7 +4310,7 @@
     }
 
     // 3. Outside click closes panel
-    if (panel && isPanelOpen(panel) && !panel.contains(ev.target)) {
+    if (panel && isPanelOpen(panel) && !panel.contains(ev.target) && !(ev.target.closest && ev.target.closest("[data-pb-theme]"))) {
       setPanelOpen(false);
     }
   }, true);
