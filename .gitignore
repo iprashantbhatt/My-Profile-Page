@@ -20,10 +20,8 @@ firebase-adminsdk*.json
 .aws/
 .ssh/
 .npmrc
-*.bak
 *.bak2
 watch-commit.sh
-*.bak
 *.bak2
 watch-commit.sh
 track1.mp3
@@ -32,3 +30,4 @@ track3.mp3
 profile_new.png
 ai-news/hourly.log
 *.bak_hourly
+*.bak*
