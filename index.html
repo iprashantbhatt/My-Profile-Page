@@ -5002,5 +5002,19 @@ var r=w.firstChild;r.value=v;
 r.addEventListener("input",function(){au.volume=+r.value;var m=document.getElementById("lgMute");if(au.muted&&m)m.click();try{localStorage.setItem("pbVol",r.value)}catch(e){}});
 pl.appendChild(w);
 })();</script>
+<style id="pb-vol-skin">
+#now-playing .lg-vol{background:none;border:0;box-shadow:none}
+#now-playing .lg-vol input{-webkit-appearance:none;appearance:none;background:transparent;height:20px;width:15cqw}
+#now-playing .lg-vol input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#22d3ee,#e879f9) 0 0/var(--val,100%) 100% no-repeat,rgba(255,255,255,.25);box-shadow:0 0 10px rgba(96,165,250,.45)}
+#now-playing .lg-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 12px #e879f9}
+#now-playing .lg-vol input::-moz-range-track{height:6px;border-radius:9px;background:rgba(255,255,255,.25)}
+#now-playing .lg-vol input::-moz-range-progress{height:6px;border-radius:9px;background:linear-gradient(90deg,#22d3ee,#e879f9)}
+#now-playing .lg-vol input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 12px #e879f9}
+</style>
+<script id="pb-vol-skin-js">(function(){
+var r=document.querySelector("#now-playing .lg-vol input");if(!r)return;
+function f(){r.style.setProperty("--val",r.value*100+"%")}
+r.addEventListener("input",f);f();
+})();</script>
 </body>
 </html>
