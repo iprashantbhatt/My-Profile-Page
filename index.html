@@ -4970,5 +4970,10 @@ document.addEventListener("visibilitychange",kick);kick();
 @keyframes lgRim{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#now-playing .lg-rim i::before{animation:none}}
 </style>
+<style id="pb-nohover">
+#now-playing,#now-playing:hover{transform:none!important}
+#now-playing .lg-player{--mx:0!important;--my:0!important;--rx:0deg!important;--ry:0deg!important}
+@media (prefers-reduced-motion:no-preference){#now-playing .lg-player.on{animation:lgFloat 12s ease-in-out infinite}}
+</style>
 </body>
 </html>
