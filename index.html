@@ -5009,5 +5009,14 @@ var o=new MutationObserver(sync);
 o.observe(m,{attributes:true,attributeFilter:['class']});
 o.observe(t,{childList:true,characterData:true,subtree:true});
 })();</script>
+<script id="pb-glass-hover">(function(){
+var o=document.querySelector('#projects-grid .art-glassui-orb-1');if(!o)return;
+var card=o.closest('.project-card');
+['pointermove','pointerdown'].forEach(function(type){card.addEventListener(type,function(e){
+var fr=card.querySelector('iframe');if(!fr||!fr.contentWindow)return;
+var r=fr.getBoundingClientRect(),w=fr.contentWindow;
+w.dispatchEvent(new w.PointerEvent(type,{clientX:(e.clientX-r.left)*520/r.width,clientY:(e.clientY-r.top)*520/r.height}));
+},{passive:true});});
+})();</script>
 </body>
 </html>
