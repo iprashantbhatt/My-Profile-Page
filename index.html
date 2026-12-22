@@ -3976,7 +3976,7 @@
         desc: 'An open-source Liquid Glass component library providing reusable frosted glass cards, chromatic prism rims, specular glare, and tactile micro-interactions.',
         usecase: 'Powers prashantbhatt.net and helps web creators build Apple visionOS-inspired translucent interfaces with zero framework bloat.',
         stack: ['CSS3', 'GPU Compositing', 'Tailwind CSS', 'Open Source'],
-        url: 'glassui.html'
+        url: 'https://ui.prashantbhatt.net'
       }
     };
 
@@ -4995,6 +4995,19 @@ fr.src='glassui.html';box.style.position='absolute';box.style.inset='0';box.styl
 function off(){if(fr){fr.remove();fr=null;}}
 new IntersectionObserver(function(e){e[e.length-1].isIntersecting?on():off();}).observe(card);
 addEventListener('resize',fit);
+})();</script>
+<script id="pb-glass-popup">(function(){
+var m=document.getElementById('project-modal'),t=document.getElementById('pm-title'),d=document.getElementById('pm-desc');
+if(!m||!t||!d)return;var fr=null,box=m.firstElementChild;
+function sync(){
+var show=!m.classList.contains('hidden')&&t.textContent.trim()==='GlassUI Kit';
+if(show&&!fr){fr=document.createElement('iframe');fr.src='glassui.html';fr.title='GlassUI live design';
+fr.style.cssText='display:block;width:100%;height:240px;flex:none;border:0;border-radius:20px;margin-bottom:16px';
+d.parentNode.insertBefore(fr,d);box.style.maxHeight='92vh';box.style.overflowY='auto';}
+if(!show&&fr){fr.remove();fr=null;box.style.maxHeight='';box.style.overflowY='';}}
+var o=new MutationObserver(sync);
+o.observe(m,{attributes:true,attributeFilter:['class']});
+o.observe(t,{childList:true,characterData:true,subtree:true});
 })();</script>
 </body>
 </html>
