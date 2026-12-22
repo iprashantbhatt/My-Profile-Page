@@ -893,9 +893,8 @@
 
     @media (min-width: 1024px) {
       .projects-dock-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
+        grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) { .projects-dock-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
     .project-card {
       min-height: 184px;
@@ -2365,7 +2364,58 @@
             </div>
           </div>
 
-          <!-- 3. XPlorer -->
+          <!-- 3. GlassUI Kit -->
+          <div onclick="openProjectModal('glassui')" role="button" tabindex="0" class="project-card liquid-glass liquid-glass-interactive group rounded-2xl p-4 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+            <div class="project-art-layer" aria-hidden="true"><div class="art-glassui-orb-1"></div></div>
+            <div class="project-card-content flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-2xl bg-teal-500/25 border border-teal-400/50 shadow-lg flex items-center justify-center text-xl">🫧</div>
+              <a href="projects.html" onclick="event.stopPropagation()" title="Open GlassUI Kit" class="glass-arrow-btn w-8 h-8 rounded-full flex items-center justify-center">→</a>
+            </div>
+            <div class="project-card-content">
+              <h3 class="text-[15px] font-bold leading-snug">GlassUI Kit</h3>
+              <p class="text-[11.5px] opacity-80 mt-0.5">Open Source • UI</p>
+            </div>
+          </div>
+
+          <!-- 4. Neural Dialogues -->
+          <div id="neural-card" onclick="openProjectModal('neural')" role="button" tabindex="0" class="project-card has-cover liquid-glass liquid-glass-interactive group rounded-2xl p-4 flex flex-col justify-between cursor-pointer hover:-translate-y-1">
+            <div class="project-art-layer">
+              <div class="art-neural-stage" aria-hidden="true">
+                <div class="art-neural-cover">
+                  <div class="anc-drift">
+                    <img class="anc-img" src="images/img-06-bcf04665.webp" width="560" height="560" alt="" decoding="async" />
+                  </div>
+                  <span class="anc-scrim"></span>
+                  <span class="anc-sheen"></span>
+                </div>
+              </div>
+              <div class="art-neural-halo"></div>
+              <div class="art-neural-wave">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="project-card-content flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 shadow-lg flex items-center justify-center text-white border border-sky-200/50">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor" fill-opacity="0.35" />
+                  <path stroke-linecap="round" d="M5 10a7 7 0 0014 0M12 17v4M8 21h8" />
+                </svg>
+              </div>
+              <a href="https://neuraldialogues.si" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Launch Neural Dialogues" class="glass-arrow-btn w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-violet-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="project-card-content">
+              <h3 class="text-[15px] font-bold leading-snug">Neural Dialogues</h3>
+              <p class="text-[11.5px] opacity-80 mt-0.5">AI • Science • Future</p>
+            </div>
+          </div>
+
+          <!-- 5. XPlorer -->
           <div onclick="openProjectModal('xplorer')" role="button" tabindex="0" class="project-card has-cover liquid-glass liquid-glass-interactive group rounded-2xl p-4 flex flex-col justify-between cursor-pointer hover:-translate-y-1">
             <div class="project-art-layer">
               <div class="art-neural-stage" aria-hidden="true">
@@ -2401,7 +2451,7 @@
             </div>
           </div>
 
-          <!-- 4. Swipely -->
+          <!-- 6. Swipely -->
           <div onclick="openProjectModal('swipely')" role="button" tabindex="0" class="project-card has-cover liquid-glass liquid-glass-interactive group rounded-2xl p-4 flex flex-col justify-between cursor-pointer hover:-translate-y-1">
             <div class="project-art-layer">
               <div class="art-neural-stage" aria-hidden="true">
@@ -2436,44 +2486,6 @@
             <div class="project-card-content">
               <h3 class="text-[15px] font-bold leading-snug">Swipely</h3>
               <p class="text-[11.5px] opacity-80 mt-0.5">Swipe the News</p>
-            </div>
-          </div>
-
-          <!-- 5. Neural Dialogues -->
-          <div id="neural-card" onclick="openProjectModal('neural')" role="button" tabindex="0" class="project-card has-cover liquid-glass liquid-glass-interactive group rounded-2xl p-4 flex flex-col justify-between cursor-pointer hover:-translate-y-1">
-            <div class="project-art-layer">
-              <div class="art-neural-stage" aria-hidden="true">
-                <div class="art-neural-cover">
-                  <div class="anc-drift">
-                    <img class="anc-img" src="images/img-06-bcf04665.webp" width="560" height="560" alt="" decoding="async" />
-                  </div>
-                  <span class="anc-scrim"></span>
-                  <span class="anc-sheen"></span>
-                </div>
-              </div>
-              <div class="art-neural-halo"></div>
-              <div class="art-neural-wave">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-
-            <div class="project-card-content flex items-center justify-between mb-6">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 shadow-lg flex items-center justify-center text-white border border-sky-200/50">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor" fill-opacity="0.35" />
-                  <path stroke-linecap="round" d="M5 10a7 7 0 0014 0M12 17v4M8 21h8" />
-                </svg>
-              </div>
-              <a href="https://neuraldialogues.si" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Launch Neural Dialogues" class="glass-arrow-btn w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-violet-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-
-            <div class="project-card-content">
-              <h3 class="text-[15px] font-bold leading-snug">Neural Dialogues</h3>
-              <p class="text-[11.5px] opacity-80 mt-0.5">AI • Science • Future</p>
             </div>
           </div>
 
@@ -3054,6 +3066,32 @@
           </div>
         </div>
 
+        <div onclick="closeAllProjectsModal(); openProjectModal('glassui')" role="button" tabindex="0" class="glass-subcard p-4 rounded-2xl cursor-pointer flex flex-col justify-between gap-3 relative overflow-hidden">
+          <div class="art-glassui-orb-1"></div>
+          <div class="flex items-center justify-between relative z-10">
+            <span class="w-10 h-10 rounded-xl bg-teal-500/25 border border-teal-400/50 flex items-center justify-center text-lg">🫧</span>
+            <span class="text-xs font-bold text-teal-400">Inspect →</span>
+          </div>
+          <div class="relative z-10">
+            <div class="text-sm font-bold flex items-center gap-2">
+              <span>GlassUI Kit</span>
+              <span class="text-[9.5px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Open Source</span>
+            </div>
+            <p class="text-xs opacity-80 mt-1">Frosted liquid glass cards, chromatic prism rims & specular glare.</p>
+          </div>
+        </div>
+
+        <div onclick="closeAllProjectsModal(); openProjectModal('neural')" role="button" tabindex="0" class="glass-subcard p-4 rounded-2xl cursor-pointer flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-xl bg-violet-500/25 border border-violet-400/50 flex items-center justify-center text-lg">🎙️</span>
+            <span class="text-xs font-bold text-violet-400">Inspect →</span>
+          </div>
+          <div>
+            <div class="text-sm font-bold">Neural Dialogues</div>
+            <p class="text-xs opacity-80 mt-1">AI, cognitive science & future-tech audio dialogues.</p>
+          </div>
+        </div>
+
         <div onclick="closeAllProjectsModal(); openProjectModal('xplorer')" role="button" tabindex="0" class="glass-subcard p-4 rounded-2xl cursor-pointer flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-cyan-500/25 border border-cyan-400/50 flex items-center justify-center text-lg">🧭</span>
@@ -3073,32 +3111,6 @@
           <div>
             <div class="text-sm font-bold">Swipely</div>
             <p class="text-xs opacity-80 mt-1">Real-time AI news engine with a tactile swipe-first feed.</p>
-          </div>
-        </div>
-
-        <div onclick="closeAllProjectsModal(); openProjectModal('neural')" role="button" tabindex="0" class="glass-subcard p-4 rounded-2xl cursor-pointer flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between">
-            <span class="w-10 h-10 rounded-xl bg-violet-500/25 border border-violet-400/50 flex items-center justify-center text-lg">🎙️</span>
-            <span class="text-xs font-bold text-violet-400">Inspect →</span>
-          </div>
-          <div>
-            <div class="text-sm font-bold">Neural Dialogues</div>
-            <p class="text-xs opacity-80 mt-1">AI, cognitive science & future-tech audio dialogues.</p>
-          </div>
-        </div>
-
-        <div onclick="closeAllProjectsModal(); openProjectModal('glassui')" role="button" tabindex="0" class="glass-subcard p-4 rounded-2xl cursor-pointer flex flex-col justify-between gap-3 relative overflow-hidden">
-          <div class="art-glassui-orb-1"></div>
-          <div class="flex items-center justify-between relative z-10">
-            <span class="w-10 h-10 rounded-xl bg-teal-500/25 border border-teal-400/50 flex items-center justify-center text-lg">🫧</span>
-            <span class="text-xs font-bold text-teal-400">Inspect →</span>
-          </div>
-          <div class="relative z-10">
-            <div class="text-sm font-bold flex items-center gap-2">
-              <span>GlassUI Kit</span>
-              <span class="text-[9.5px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Open Source</span>
-            </div>
-            <p class="text-xs opacity-80 mt-1">Frosted liquid glass cards, chromatic prism rims & specular glare.</p>
           </div>
         </div>
       </div>
@@ -4474,6 +4486,7 @@ if(typeof D.requestPermission==="function"){ /* iOS: ask once, on the first tap 
   .projects-dock-grid > .project-card:nth-child(3){--amb-d:12s;--amb-o:-4s}
   .projects-dock-grid > .project-card:nth-child(4){--amb-d:14s;--amb-o:-9s;animation-direction:reverse}
   .projects-dock-grid > .project-card:nth-child(5){--amb-d:10s;--amb-o:-1s}
+  .projects-dock-grid > .project-card:nth-child(6){--amb-d:12.5s;--amb-o:-5s;animation-direction:reverse}
   .projects-dock-grid > .project-card:nth-child(even) .project-card-content{animation-direction:reverse}
   .projects-dock-grid > .project-card.touching,
   .projects-dock-grid > .project-card.touching .project-card-content,
