@@ -2369,7 +2369,7 @@
             <div class="project-art-layer" aria-hidden="true"><div class="art-glassui-orb-1"></div></div>
             <div class="project-card-content flex items-center justify-between mb-6">
               <div class="w-11 h-11 rounded-2xl bg-teal-500/25 border border-teal-400/50 shadow-lg flex items-center justify-center text-xl">🫧</div>
-              <a href="projects.html" onclick="event.stopPropagation()" title="Open GlassUI Kit" class="glass-arrow-btn w-8 h-8 rounded-full flex items-center justify-center">→</a>
+              <a href="glassui.html" onclick="event.stopPropagation()" title="Open GlassUI Kit" class="glass-arrow-btn w-8 h-8 rounded-full flex items-center justify-center">→</a>
             </div>
             <div class="project-card-content">
               <h3 class="text-[15px] font-bold leading-snug">GlassUI Kit</h3>
@@ -3976,7 +3976,7 @@
         desc: 'An open-source Liquid Glass component library providing reusable frosted glass cards, chromatic prism rims, specular glare, and tactile micro-interactions.',
         usecase: 'Powers prashantbhatt.net and helps web creators build Apple visionOS-inspired translucent interfaces with zero framework bloat.',
         stack: ['CSS3', 'GPU Compositing', 'Tailwind CSS', 'Open Source'],
-        url: 'projects.html'
+        url: 'glassui.html'
       }
     };
 
@@ -4983,5 +4983,18 @@ document.addEventListener("visibilitychange",kick);kick();
 @keyframes lgRim{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#now-playing .lg-rim i::before{animation:none}}
 </style>
+<script id="pb-glass-live">(function(){
+var o=document.querySelector('#projects-grid .art-glassui-orb-1');if(!o||!window.IntersectionObserver)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var box=o.parentNode,card=box.closest('.project-card'),fr=null;
+function fit(){if(!fr)return;var k=Math.max(card.clientWidth,card.clientHeight)/520;
+fr.style.transform='translate(-50%,-50%) scale('+k+')';}
+function on(){if(fr)return;fr=document.createElement('iframe');fr.tabIndex=-1;fr.title='GlassUI live preview';
+fr.style.cssText='position:absolute;left:50%;top:50%;width:520px;height:520px;border:0;pointer-events:none';
+fr.src='glassui.html';box.style.position='absolute';box.style.inset='0';box.style.opacity='1';box.appendChild(fr);fit();}
+function off(){if(fr){fr.remove();fr=null;}}
+new IntersectionObserver(function(e){e[e.length-1].isIntersecting?on():off();}).observe(card);
+addEventListener('resize',fit);
+})();</script>
 </body>
 </html>
